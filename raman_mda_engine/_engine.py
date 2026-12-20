@@ -242,7 +242,7 @@ class RamanEngine(MDAEngine):
                 if self._batch and self._segment_and_track:
                     xy = (np.array(new_points)*[self._image_x, self._image_y])/self._scale
                     mask = self._last_segments[p]
-                    cell_id = mask[*np.mean(xy, axis=0).astype(int)]
+                    cell_id = mask[tuple(np.mean(xy, axis=0).astype(int))]
                     m = mask == cell_id
                     in_mask = m[xy[:, 0].astype(int), xy[:, 1].astype(int)] != 0
                     new_points = new_points[in_mask]
